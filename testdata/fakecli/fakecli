@@ -1,0 +1,87 @@
+#!/bin/sh
+# Fixture binary for helpdrift tests. Prints stable help text.
+set -u
+
+if [ "${1:-}" = "__sleep" ]; then
+  sleep 5
+  exit 0
+fi
+
+root_help() {
+  cat <<'EOF'
+Usage:
+  fakecli [command]
+
+Available Commands:
+  sync       Sync files
+  version    Print version
+
+Flags:
+      --config string   config path
+  -v, --verbose         verbose output
+  -h, --help            help for fakecli
+EOF
+}
+
+sync_help() {
+  cat <<'EOF'
+Usage:
+  fakecli sync [flags]
+
+Flags:
+  -p, --port int   listen port
+      --dry-run    do not write
+  -h, --help       help for sync
+
+Global Flags:
+      --config string   config path
+  -v, --verbose         verbose output
+EOF
+}
+
+version_help() {
+  cat <<'EOF'
+Usage:
+  fakecli version [flags]
+
+Flags:
+  -h, --help   help for version
+
+Global Flags:
+      --config string   config path
+  -v, --verbose         verbose output
+EOF
+}
+
+cmd=${1:-}
+case "$cmd" in
+""|--help|-h)
+  root_help
+  ;;
+sync)
+  shift
+  case "${1:-}" in
+  ""|--help|-h)
+    sync_help
+    ;;
+  *)
+    echo ok
+    ;;
+  esac
+  ;;
+version)
+  shift
+  case "${1:-}" in
+  ""|--help|-h)
+    version_help
+    ;;
+  *)
+    echo ok
+    ;;
+  esac
+  ;;
+*)
+  echo "unknown command: $cmd" >&2
+  exit 2
+  ;;
+esac

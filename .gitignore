@@ -1,0 +1,5 @@
+/helpdrift
+/bin/
+*.exe
+*.out
+coverage.txt

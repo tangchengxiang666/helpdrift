@@ -1,0 +1,15 @@
+Fake CLI
+
+Usage:
+  fakecli [command]
+
+Available Commands:
+  sync       Sync files
+  version    Print version
+
+Flags:
+      --config string   config path (see --example)
+  -v, --verbose         verbose output
+  -h, --help            help for fakecli
+
+Use "fakecli [command] --help" for more information about a command.
