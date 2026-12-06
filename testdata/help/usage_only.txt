@@ -1,0 +1,7 @@
+Usage:
+  tool [options]
+  tool serve [options]
+
+Options:
+  -q, --quiet
+      --debug

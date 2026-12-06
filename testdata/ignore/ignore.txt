@@ -1,0 +1,3 @@
+# Suppress a help-only flag and a help-only subcommand.
+--dry-run
+version

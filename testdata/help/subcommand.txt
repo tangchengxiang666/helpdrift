@@ -1,0 +1,11 @@
+Usage:
+  fakecli sync [flags]
+
+Flags:
+  -p, --port int   listen port
+      --dry-run    do not write
+  -h, --help       help for sync
+
+Global Flags:
+      --config string   config path
+  -v, --verbose         verbose output

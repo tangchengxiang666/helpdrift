@@ -1,0 +1,11 @@
+# fakecli
+
+```bash
+fakecli --config path --verbose
+fakecli -v
+fakecli sync --port 8080
+fakecli sync -p 8080
+
+--help
+-h
+```

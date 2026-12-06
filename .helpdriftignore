@@ -1,0 +1,4 @@
+# Cobra adds these commands to every application. They are not part of
+# the helpdrift surface described in the README.
+help
+completion
